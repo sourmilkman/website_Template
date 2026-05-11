@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ArtworkGrid from '@/components/ArtworkGrid';
+import { categoryMeta } from '@/lib/categoryMeta';
+import type { Artwork } from '@/lib/artworks';
+
+type Props = {
+  category: keyof typeof categoryMeta;
+  artworks: Artwork[];
+};
+
+const { category, artworks } = Astro.props;
+const meta = categoryMeta[category];
+---
+
+<BaseLayout title={`${meta.title} | Tom Mulliner`} description={meta.intro}>
+  <PageHero
+    eyebrow={meta.eyebrow}
+    title={meta.title}
+    intro={meta.intro}
+    backgroundImage={meta.backgroundImage}
+    backgroundPosition={meta.backgroundPosition}
+  />
+  <section class="section-shell pt-8 pb-20 md:pt-10 md:pb-28">
+    <ArtworkGrid client:load artworks={artworks} filters={meta.filters} />
+  </section>
+</BaseLayout>

@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ScrollReveal from '@/components/ScrollReveal';
+---
+
+<BaseLayout title="About | Tom Mulliner" description="About artist Tom Mulliner, PRMS.">
+  <PageHero eyebrow="About Page" title="About Tom" image="/images/artwork/still-lifes/bowl-of-braeburns.webp" backgroundImage="/images/artwork/still-lifes/bowl-of-braeburns.webp" />
+  <section class="section-shell grid gap-10 py-14 md:grid-cols-[.85fr_1.15fr] md:py-20">
+    <ScrollReveal client:load>
+      <p class="text-lg leading-9 text-chalk/86">I am a traditional realist painter based in the UK, working in oils, charcoal and pastel.</p>
+      <p class="mt-6 text-sm leading-8 text-muted">Every piece is created using time-tested techniques and the highest quality materials. My mission is simple: to create intimate art that will be treasured for generations.</p>
+      <p class="serif-title mt-8 text-3xl text-gold-soft">Tom Mulliner, PRMS</p>
+    </ScrollReveal>
+    <ScrollReveal client:load>
+      <div class="grid grid-cols-2 gap-4">
+        <img src="/images/artwork/still-lifes/the-silence.webp" alt="" loading="lazy" class="luxury-border h-72 w-full object-cover" />
+        <img src="/images/artwork/still-lifes/large-grapes.webp" alt="" loading="lazy" class="luxury-border h-72 w-full object-cover" />
+      </div>
+    </ScrollReveal>
+  </section>
+</BaseLayout>

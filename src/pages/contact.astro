@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import { siteConfig } from '@/config/siteConfig';
+---
+
+<BaseLayout title="Contact | Tom Mulliner" description="Contact Tom Mulliner about commissions and available works.">
+  <PageHero eyebrow="Contact Page" title="Get In Touch" intro="Whether you are interested in a commission, an available artwork, or simply want to say hello, use the form below." backgroundImage="/images/artwork/still-lifes/german-jug.webp" />
+  <section class="section-shell grid gap-10 pb-20 md:grid-cols-[.85fr_1.15fr]">
+    <div class="luxury-border bg-panel p-8">
+      <h2 class="serif-title text-2xl">Studio</h2>
+      <p class="mt-5 text-sm leading-7 text-muted">{siteConfig.email}</p>
+      <p class="mt-2 text-sm leading-7 text-muted">{siteConfig.location}</p>
+    </div>
+    <form class="grid gap-4 luxury-border bg-panel p-6" method="post" action="mailto:info@tommulliner.com" enctype="text/plain">
+      <input name="name" required placeholder="Your Name" class="border border-white/12 bg-black px-4 py-3 text-sm text-chalk outline-none focus:border-gold" />
+      <input name="email" type="email" required placeholder="Email Address" class="border border-white/12 bg-black px-4 py-3 text-sm text-chalk outline-none focus:border-gold" />
+      <textarea name="message" required rows="7" placeholder="Your Message" class="resize-y border border-white/12 bg-black px-4 py-3 text-sm text-chalk outline-none focus:border-gold"></textarea>
+      <button class="bg-gold px-6 py-4 text-xs uppercase tracking-[.18em] text-black transition hover:bg-gold-soft">Send Message</button>
+    </form>
+  </section>
+</BaseLayout>

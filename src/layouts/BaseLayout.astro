@@ -1,0 +1,64 @@
+---
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { ClientRouter } from 'astro:transitions';
+import '@/styles/global.css';
+
+type Props = {
+  title?: string;
+  description?: string;
+};
+
+const { title = 'Tom Mulliner, PRMS', description = 'Fine artist portfolio for Tom Mulliner.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" href="/images/brand/tom-mulliner-monogram.webp" />
+    <title>{title}</title>
+    <ClientRouter />
+  </head>
+  <body transition:animate="fade">
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      const protect = () => {
+        const blockOnImage = (e: Event) => {
+          const t = e.target as HTMLElement | null;
+          if (t && t.tagName === 'IMG') e.preventDefault();
+        };
+        document.addEventListener('contextmenu', blockOnImage);
+        document.addEventListener('dragstart', blockOnImage);
+      };
+      const animatePage = () => {
+        requestAnimationFrame(() => {
+          document.querySelectorAll('[data-page-stage], [data-page-image], [data-page-panel], [data-hero-veil]').forEach((el) => {
+            el.classList.add('is-in');
+          });
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+          document.querySelectorAll('[data-stagger], [data-hero-stage]').forEach((el) => io.observe(el));
+        });
+      };
+      protect();
+      animatePage();
+      document.addEventListener('astro:page-load', () => {
+        protect();
+        animatePage();
+      });
+    </script>
+  </body>
+</html>

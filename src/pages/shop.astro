@@ -1,0 +1,13 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ArtworkGrid from '@/components/ArtworkGrid';
+import { getShopArtworks } from '@/lib/artworks';
+---
+
+<BaseLayout title="Shop | Tom Mulliner" description="Available originals by Tom Mulliner. Enquiry only.">
+  <PageHero eyebrow="Shop (Enquiry Only)" title="Available Originals" intro="Original works are handled by enquiry. Available pieces can be reserved or discussed directly." backgroundImage="/images/artwork/still-lifes/red-cherries.webp" />
+  <section class="section-shell pt-8 pb-20 md:pt-10 md:pb-28">
+    <ArtworkGrid client:load artworks={getShopArtworks()} filters={['All']} shopMode />
+  </section>
+</BaseLayout>

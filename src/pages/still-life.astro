@@ -1,0 +1,6 @@
+---
+import GalleryPage from '@/components/GalleryPage.astro';
+import { getArtworksByCategory } from '@/lib/artworks';
+---
+
+<GalleryPage category="still-life" artworks={getArtworksByCategory('still-life')} />

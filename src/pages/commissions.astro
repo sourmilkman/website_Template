@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import ScrollReveal from '@/components/ScrollReveal';
+---
+
+<BaseLayout title="Commissions | Tom Mulliner" description="Commission a traditional portrait by Tom Mulliner.">
+  <PageHero
+    eyebrow="Commission a Portrait"
+    title="A Timeless Portrait, Painted by Hand."
+    intro="A personal and collaborative process for portraits in oils, charcoal or pastel."
+    image="/images/artwork/portraits/vere.webp"
+    imageMode="contain"
+    backgroundImage="/images/artwork/portraits/vere.webp"
+  />
+  <section class="section-shell grid gap-6 py-16 md:grid-cols-4 md:py-24">
+    {[
+      ['1', 'Consultation', 'We discuss your vision, reference material, size, medium, requirements, and costs.'],
+      ['2', 'Creation', 'On receiving a 40% deposit, I will begin your commission.'],
+      ['3', 'Finished', 'I will email you to let you know your commission is complete.'],
+      ['4', 'Delivery', 'Your portrait is carefully packaged and delivered to you.']
+    ].map(([number, title, text]) => (
+      <ScrollReveal client:load>
+        <article class="min-h-56 luxury-border bg-panel p-6 text-center">
+          <span class="mx-auto grid h-10 w-10 place-items-center rounded-full bg-gold text-sm font-bold text-black">{number}</span>
+          <h2 class="serif-title mt-6 text-xl">{title}</h2>
+          <p class="mt-4 text-sm leading-7 text-muted">{text}</p>
+        </article>
+      </ScrollReveal>
+    ))}
+  </section>
+  <div class="section-shell pb-20 text-center">
+    <a href="/contact/?subject=Portrait%20Commission" class="inline-flex bg-gold px-8 py-4 text-xs uppercase tracking-[.18em] text-black transition hover:bg-gold-soft">Enquire About a Portrait Today</a>
+  </div>
+</BaseLayout>

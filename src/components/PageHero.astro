@@ -1,0 +1,46 @@
+---
+type Props = {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  image?: string;
+  imageMode?: 'cover' | 'contain';
+  backgroundImage?: string;
+  backgroundPosition?: string;
+};
+
+const { eyebrow, title, intro, image, imageMode = 'cover', backgroundImage, backgroundPosition = 'center 35%' } = Astro.props;
+const imageClasses =
+  imageMode === 'contain'
+    ? 'h-[clamp(20rem,62vw,28rem)] w-full object-contain md:h-[560px]'
+    : 'h-[clamp(16rem,58vw,20rem)] w-full object-cover md:h-[420px]';
+---
+
+<section class="relative min-h-screen overflow-hidden border-b border-white/5 pt-32 md:pt-44">
+  {backgroundImage && (
+    <div class="absolute inset-0 -z-10" data-page-image>
+      <img
+        src={backgroundImage}
+        alt=""
+        class="absolute inset-y-0 right-0 h-full w-full object-cover opacity-35 md:w-[66%]"
+        style={`object-position: ${backgroundPosition};`}
+        loading="eager"
+      />
+      <span class="pointer-events-none absolute inset-y-0 right-0 w-full bg-gradient-to-r from-ink via-ink/78 to-transparent md:w-[66%]"></span>
+      <span class="absolute inset-0 bg-gradient-to-r from-ink via-ink/82 to-ink/28"></span>
+      <span class="absolute inset-0 bg-gradient-to-b from-ink/80 via-transparent to-ink/60"></span>
+    </div>
+  )}
+  <div class:list={['section-shell grid items-end gap-8 pb-20 md:pb-28', image ? 'md:grid-cols-[.85fr_1.15fr]' : '']}>
+    <div data-page-stage>
+      <p class="text-xs uppercase tracking-[.28em] text-gold-soft">{eyebrow}</p>
+      <h1 class="serif-title mt-4 text-[clamp(2.25rem,10vw,4.5rem)]">{title}</h1>
+      {intro && <p class="mt-5 max-w-xl text-[clamp(0.95rem,3.6vw,1rem)] leading-[1.8] text-muted">{intro}</p>}
+    </div>
+    {image && (
+      <div class="luxury-border overflow-hidden bg-black shadow-luxury" data-page-panel>
+        <img src={image} alt="" class={imageClasses} loading="eager" />
+      </div>
+    )}
+  </div>
+</section>
